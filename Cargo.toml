@@ -23,4 +23,4 @@ opt-level = "z"
 lto = "fat"
 codegen-units = 1
 panic = "abort"
-strip = true
+strip = false  # keep the target_features section for wasm-opt, which strips anyway
