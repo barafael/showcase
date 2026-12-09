@@ -1,6 +1,6 @@
 {
   "owner": "barafael",
-  "generated": "2026-12-09T17:26:06.146812578Z",
+  "generated": "2026-12-09T17:34:12.672782610Z",
   "tags": [
     {
       "id": "game",
@@ -818,7 +818,7 @@
       "language": "SurrealQL",
       "stars": 0,
       "created_at": "2026-12-07T04:42:58Z",
-      "pushed_at": "2026-12-09T09:51:35Z",
+      "pushed_at": "2026-12-09T17:17:35Z",
       "tagline": "Podcast guests plotted on three political axes, with a SurrealQL notebook",
       "blurb": "Explore guests of the RONZHEIMER. and {ungeskriptet} podcasts as 2D projections or a 3D point cloud, and open a dossier with sources for each. Built with Leptos, with SurrealDB running as WebAssembly in a web worker. The page is in German.",
       "tags": [
@@ -826,6 +826,23 @@
         "data"
       ],
       "thumb": "thumbs/ronzheimer-gaestekarte.webp"
+    },
+    {
+      "name": "showcase",
+      "url": "https://barafael.github.io/showcase/",
+      "repo_url": "https://github.com/barafael/showcase",
+      "description": "Everything I have published on GitHub Pages, on one page: screenshots, blurbs, tags and search. Leptos + SurrealDB.",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-12-09T17:28:03Z",
+      "pushed_at": "2026-12-09T17:30:54Z",
+      "tagline": "Every GitHub Pages project on one searchable page",
+      "blurb": "Browse screenshots, taglines and blurbs of all published projects, search them and combine tag filters; views are linkable by URL. Built with Leptos, with the data kept in SurrealDB and exported to the site.",
+      "tags": [
+        "tool",
+        "data"
+      ],
+      "thumb": "thumbs/showcase.webp"
     }
   ]
 }
