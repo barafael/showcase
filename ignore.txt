@@ -3,3 +3,5 @@
 # `curator sync` re-reads this file; ignored projects keep their data in the database
 # (marked `listed = false`), so removing a line brings a project back with its blurb intact.
 
+test2            # docs-template placeholder
+meet-embedded.rs # WIP landing page, nothing on it yet

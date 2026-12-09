@@ -1,6 +1,6 @@
 {
   "owner": "barafael",
-  "generated": "2026-12-09T17:34:12.672782610Z",
+  "generated": "2026-12-09T17:59:31.411933705Z",
   "tags": [
     {
       "id": "game",
@@ -210,22 +210,6 @@
       "thumb": "thumbs/pils.webp"
     },
     {
-      "name": "meet-embedded.rs",
-      "url": "https://barafael.github.io/meet-embedded.rs/",
-      "repo_url": "https://github.com/barafael/meet-embedded.rs",
-      "description": null,
-      "language": null,
-      "stars": 0,
-      "created_at": "2022-06-28T10:04:21Z",
-      "pushed_at": "2022-06-28T20:43:01Z",
-      "tagline": "Placeholder page for an Embedded Rust meetup",
-      "blurb": "A work-in-progress landing page titled Meet Embedded Rust, set up for an Embedded Rust meetup. It currently shows only the title and a short note that the page is unfinished.",
-      "tags": [
-        "embedded"
-      ],
-      "thumb": "thumbs/meet-embedded.rs.webp"
-    },
-    {
       "name": "replify-wasm",
       "url": "https://barafael.github.io/replify-wasm/",
       "repo_url": "https://github.com/barafael/replify-wasm",
@@ -325,22 +309,6 @@
         "data"
       ],
       "thumb": "thumbs/twir-qotw.webp"
-    },
-    {
-      "name": "test2",
-      "url": "https://barafael.github.io/test2/",
-      "repo_url": "https://github.com/barafael/test2",
-      "description": null,
-      "language": null,
-      "stars": 0,
-      "created_at": "2025-02-20T16:39:37Z",
-      "pushed_at": "2025-02-20T16:45:50Z",
-      "tagline": "Test page for a GitHub Pages docs site template",
-      "blurb": "A placeholder site built from a Markdown docs template for GitHub Pages. It shows a documentation page with About, Features and Limitations sections and a menu of links.",
-      "tags": [
-        "writing"
-      ],
-      "thumb": "thumbs/test2.webp"
     },
     {
       "name": "bevy-egui-wallpaper-generator",
@@ -835,7 +803,7 @@
       "language": "Rust",
       "stars": 0,
       "created_at": "2026-12-09T17:28:03Z",
-      "pushed_at": "2026-12-09T17:30:54Z",
+      "pushed_at": "2026-12-09T17:34:16Z",
       "tagline": "Every GitHub Pages project on one searchable page",
       "blurb": "Browse screenshots, taglines and blurbs of all published projects, search them and combine tag filters; views are linkable by URL. Built with Leptos, with the data kept in SurrealDB and exported to the site.",
       "tags": [
