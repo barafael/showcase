@@ -1,0 +1,58 @@
+# The tag vocabulary: broad categories. The annotating agent picks 1–3 per project from this list,
+# and `curator annotate` rejects anything else. Order here is the order of the filter chips.
+# Change a label or description freely; renaming an id means re-annotating its projects.
+
+[[tag]]
+id = "game"
+label = "Games"
+description = "Playable games, game prototypes and physics toys"
+
+[[tag]]
+id = "music"
+label = "Music"
+description = "Music theory, harmony, instruments, audio and compositions"
+
+[[tag]]
+id = "visualization"
+label = "Visualization"
+description = "Interactive visual explorations of a structure, graph or dataset"
+
+[[tag]]
+id = "data"
+label = "Data"
+description = "Curated datasets, corpora and research collections"
+
+[[tag]]
+id = "graphics"
+label = "Graphics"
+description = "Shaders, rendering, generative art and image generators"
+
+[[tag]]
+id = "tool"
+label = "Tools"
+description = "Utilities and developer tools: formatters, analyzers, converters, generators"
+
+[[tag]]
+id = "library"
+label = "Libraries"
+description = "Reusable Rust crates, macros and frameworks, with a web demo"
+
+[[tag]]
+id = "language"
+label = "Languages"
+description = "Interpreters, DSLs and programming-language experiments"
+
+[[tag]]
+id = "embedded"
+label = "Embedded"
+description = "Firmware, microcontrollers and hardware"
+
+[[tag]]
+id = "desktop"
+label = "Desktop"
+description = "Desktop applications and system integration"
+
+[[tag]]
+id = "writing"
+label = "Writing"
+description = "Blogs, talks, collections of text and educational material"

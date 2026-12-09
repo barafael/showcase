@@ -1,0 +1,19 @@
+[package]
+name = "curator"
+description = "Keeps the showcase database: sync from GitHub, agent annotations, Chromium thumbnails, export for the site"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+model.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+headless_chrome = "1"
+surrealdb = { version = "3.3", default-features = false, features = ["kv-surrealkv"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "fs"] }
+toml = "0.9"

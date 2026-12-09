@@ -1,0 +1,831 @@
+{
+  "owner": "barafael",
+  "generated": "2026-12-09T17:26:06.146812578Z",
+  "tags": [
+    {
+      "id": "game",
+      "label": "Games",
+      "description": "Playable games, game prototypes and physics toys"
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "description": "Music theory, harmony, instruments, audio and compositions"
+    },
+    {
+      "id": "visualization",
+      "label": "Visualization",
+      "description": "Interactive visual explorations of a structure, graph or dataset"
+    },
+    {
+      "id": "data",
+      "label": "Data",
+      "description": "Curated datasets, corpora and research collections"
+    },
+    {
+      "id": "graphics",
+      "label": "Graphics",
+      "description": "Shaders, rendering, generative art and image generators"
+    },
+    {
+      "id": "tool",
+      "label": "Tools",
+      "description": "Utilities and developer tools: formatters, analyzers, converters, generators"
+    },
+    {
+      "id": "library",
+      "label": "Libraries",
+      "description": "Reusable Rust crates, macros and frameworks, with a web demo"
+    },
+    {
+      "id": "language",
+      "label": "Languages",
+      "description": "Interpreters, DSLs and programming-language experiments"
+    },
+    {
+      "id": "embedded",
+      "label": "Embedded",
+      "description": "Firmware, microcontrollers and hardware"
+    },
+    {
+      "id": "desktop",
+      "label": "Desktop",
+      "description": "Desktop applications and system integration"
+    },
+    {
+      "id": "writing",
+      "label": "Writing",
+      "description": "Blogs, talks, collections of text and educational material"
+    }
+  ],
+  "projects": [
+    {
+      "name": "barafael.github.io",
+      "url": "https://barafael.github.io/",
+      "repo_url": "https://github.com/barafael/barafael.github.io",
+      "description": "A blog.",
+      "language": "HTML",
+      "stars": 1,
+      "created_at": "2017-10-07T17:58:27Z",
+      "pushed_at": "2026-10-07T18:19:47Z",
+      "tagline": "Flipped Bits, a blog on Rust, math and hardware",
+      "blurb": "Browse posts on Rust, Arduino and Teensy projects, control systems and Fourier transforms, from 2017 to 2025. The site also links to a showcase and a CV.",
+      "tags": [
+        "writing"
+      ],
+      "thumb": "thumbs/barafael.github.io.webp"
+    },
+    {
+      "name": "tonality-graph",
+      "url": "https://barafael.github.io/tonality-graph/",
+      "repo_url": "https://github.com/barafael/tonality-graph",
+      "description": "a visualization of one way to see steps between tonalities",
+      "language": "HTML",
+      "stars": 0,
+      "created_at": "2018-03-28T15:37:21Z",
+      "pushed_at": "2026-09-26T21:56:13Z",
+      "tagline": "A graph of the semitone steps between modes and scales",
+      "blurb": "Explore how church modes, melodic minor modes and exotic modes connect, with each link labelled by the semitone change that moves one tonality to the next.",
+      "tags": [
+        "music",
+        "visualization"
+      ],
+      "thumb": "thumbs/tonality-graph.webp"
+    },
+    {
+      "name": "tuning-explorer",
+      "url": "https://barafael.github.io/tuning-explorer/",
+      "repo_url": "https://github.com/barafael/tuning-explorer",
+      "description": "Lets you compare chords while applying different historical tunings",
+      "language": "JavaScript",
+      "stars": 0,
+      "created_at": "2018-04-16T22:34:59Z",
+      "pushed_at": "2021-06-06T10:21:35Z",
+      "tagline": "Compare chords in just, equal and Pythagorean tuning",
+      "blurb": "Pick a base frequency and play chord intervals from root to thirteenth, switching between historical tunings to hear the differences. Sound is synthesized in the browser with the Web Audio API.",
+      "tags": [
+        "music",
+        "tool"
+      ],
+      "thumb": "thumbs/tuning-explorer.webp"
+    },
+    {
+      "name": "NO-THANKS-sticker-generator",
+      "url": "https://barafael.github.io/NO-THANKS-sticker-generator/",
+      "repo_url": "https://github.com/barafael/NO-THANKS-sticker-generator",
+      "description": "Remember the old \"Atomkraft - Nein Danke!\" stickers? Make your own!",
+      "language": "HTML",
+      "stars": 5,
+      "created_at": "2019-10-27T18:04:48Z",
+      "pushed_at": "2020-02-23T09:56:39Z",
+      "tagline": "Make your own \"Atomkraft? Nein Danke!\" style stickers",
+      "blurb": "Type your own text into the layout of the classic German anti-nuclear \"Nein Danke!\" sticker and download the result as an image.",
+      "tags": [
+        "graphics",
+        "tool"
+      ],
+      "thumb": "thumbs/NO-THANKS-sticker-generator.webp"
+    },
+    {
+      "name": "tempomat",
+      "url": "https://barafael.github.io/tempomat/",
+      "repo_url": "https://github.com/barafael/tempomat",
+      "description": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "created_at": "2020-09-03T20:05:37Z",
+      "pushed_at": "2020-09-21T09:59:59Z",
+      "tagline": "A canvas tachometer that shows your tempo in BPM",
+      "blurb": "A small HTML canvas gauge that displays a tempo in beats per minute together with its standard deviation, where lower means steadier timing.",
+      "tags": [
+        "music",
+        "visualization"
+      ],
+      "thumb": "thumbs/tempomat.webp"
+    },
+    {
+      "name": "there-is-always-a-reason",
+      "url": "https://barafael.github.io/there-is-always-a-reason/",
+      "repo_url": "https://github.com/barafael/there-is-always-a-reason",
+      "description": "WASM demo project about delay reasons for german trains.",
+      "language": "JavaScript",
+      "stars": 1,
+      "created_at": "2021-07-24T20:20:41Z",
+      "pushed_at": "2026-10-17T11:19:14Z",
+      "tagline": "Random excuses for German train delays, generated in WASM",
+      "blurb": "Press \"Hit Me!\" to get a delay reason for a train. A Rust crate generates the messages with thiserror, compiles to WebAssembly and is served through GitHub Pages.",
+      "tags": [
+        "tool"
+      ],
+      "thumb": "thumbs/there-is-always-a-reason.webp"
+    },
+    {
+      "name": "markov-chain-nonsense-generator",
+      "url": "https://barafael.github.io/markov-chain-nonsense-generator/",
+      "repo_url": "https://github.com/barafael/markov-chain-nonsense-generator",
+      "description": "Use WASM to make a markov chain text generation lib available on the web.",
+      "language": "JavaScript",
+      "stars": 0,
+      "created_at": "2021-08-31T18:11:02Z",
+      "pushed_at": "2022-05-28T11:38:36Z",
+      "tagline": "Markov chain text generator running as Rust compiled to WASM",
+      "blurb": "Choose the Bible or Trump speeches as source text, set the key size and output length, and generate nonsense text. The Markov chain library is written in Rust and runs in the browser via WebAssembly.",
+      "tags": [
+        "tool"
+      ],
+      "thumb": "thumbs/markov-chain-nonsense-generator.webp"
+    },
+    {
+      "name": "mail2json-web",
+      "url": "https://barafael.github.io/mail2json-web/",
+      "repo_url": "https://github.com/barafael/mail2json-web",
+      "description": null,
+      "language": "HTML",
+      "stars": 0,
+      "created_at": "2021-11-03T23:00:24Z",
+      "pushed_at": "2022-11-01T14:30:35Z",
+      "tagline": "Convert email files to JSON in the browser",
+      "blurb": "Load one of several example emails, including malformed ones, and convert it to JSON. It uses the Rust mail-parser crate compiled to WebAssembly.",
+      "tags": [
+        "tool",
+        "library"
+      ],
+      "thumb": "thumbs/mail2json-web.webp"
+    },
+    {
+      "name": "pils",
+      "url": "https://barafael.github.io/pils/",
+      "repo_url": "https://github.com/barafael/pils",
+      "description": "Super simple lisp interpreter inspired by buildyourownlisp.com, in Rust.",
+      "language": "Rust",
+      "stars": 11,
+      "created_at": "2022-04-21T21:28:37Z",
+      "pushed_at": "2023-06-07T14:30:50Z",
+      "tagline": "A small Lisp interpreter in Rust with an in-browser REPL",
+      "blurb": "Type Lisp expressions into a REPL in the browser, with prefix arithmetic, s-expressions and q-expressions using head, tail, join, eval and def. The interpreter is written in Rust and compiled to WASM, following Build Your Own Lisp.",
+      "tags": [
+        "language",
+        "tool"
+      ],
+      "thumb": "thumbs/pils.webp"
+    },
+    {
+      "name": "meet-embedded.rs",
+      "url": "https://barafael.github.io/meet-embedded.rs/",
+      "repo_url": "https://github.com/barafael/meet-embedded.rs",
+      "description": null,
+      "language": null,
+      "stars": 0,
+      "created_at": "2022-06-28T10:04:21Z",
+      "pushed_at": "2022-06-28T20:43:01Z",
+      "tagline": "Placeholder page for an Embedded Rust meetup",
+      "blurb": "A work-in-progress landing page titled Meet Embedded Rust, set up for an Embedded Rust meetup. It currently shows only the title and a short note that the page is unfinished.",
+      "tags": [
+        "embedded"
+      ],
+      "thumb": "thumbs/meet-embedded.rs.webp"
+    },
+    {
+      "name": "replify-wasm",
+      "url": "https://barafael.github.io/replify-wasm/",
+      "repo_url": "https://github.com/barafael/replify-wasm",
+      "description": "Got a Rust program that gets some input, transforms it, then gives something back? Turn it into a REPL-like website via WASM.",
+      "language": "JavaScript",
+      "stars": 0,
+      "created_at": "2022-12-01T20:54:26Z",
+      "pushed_at": "2022-12-31T16:35:00Z",
+      "tagline": "Example of a chatbot-style REPL page backed by Rust WASM",
+      "blurb": "Type a line into a chat-like interface and get a reply from a Rust program running in the browser via WebAssembly. The demo simply shouts your input back, showing how to wrap a Rust input-to-output function as a web REPL.",
+      "tags": [
+        "tool",
+        "library"
+      ],
+      "thumb": "thumbs/replify-wasm.webp"
+    },
+    {
+      "name": "luhney",
+      "url": "https://barafael.github.io/luhney/",
+      "repo_url": "https://github.com/barafael/luhney",
+      "description": "Implementation of exercise to validate credit card numbers",
+      "language": "JavaScript",
+      "stars": 0,
+      "created_at": "2022-12-31T10:24:13Z",
+      "pushed_at": "2023-01-14T12:26:49Z",
+      "tagline": "Credit card number validator using Luhn's algorithm",
+      "blurb": "Enter credit card numbers in a chatbot-style page and see whether they pass Luhn's algorithm. The Rust implementation is also usable as a CLI, a native REPL and a library, and runs in the browser through WASM.",
+      "tags": [
+        "tool",
+        "language"
+      ],
+      "thumb": "thumbs/luhney.webp"
+    },
+    {
+      "name": "fmtron",
+      "url": "https://barafael.github.io/fmtron/",
+      "repo_url": "https://github.com/barafael/fmtron",
+      "description": "CLI tool to format RON files. Rescued from deleted github repo https://github.com/ristarg/ronfmt, with minor maintenance fixes",
+      "language": "Rust",
+      "stars": 21,
+      "created_at": "2023-03-09T20:43:47Z",
+      "pushed_at": "2026-10-25T14:49:16Z",
+      "tagline": "Online formatter for RON files, running in your browser",
+      "blurb": "Paste RON or pick an example, set tab size, max width and blank-line handling, and get formatted output or a view of the structure as nested shapes. It is the fmtron Rust crate compiled to WASM, so nothing leaves your browser.",
+      "tags": [
+        "tool",
+        "library"
+      ],
+      "thumb": "thumbs/fmtron.webp"
+    },
+    {
+      "name": "tracks",
+      "url": "https://barafael.github.io/tracks/",
+      "repo_url": "https://github.com/barafael/tracks",
+      "description": "Some pieces of music I created",
+      "language": "HTML",
+      "stars": 0,
+      "created_at": "2023-05-08T19:21:16Z",
+      "pushed_at": "2023-05-11T14:08:58Z",
+      "tagline": "A collection of music tracks composed by Rafael Bachmann",
+      "blurb": "A plain page listing around three dozen pieces of music, with titles such as nofi, moonfi, slofi, Merry Christmas and calm and cozy. Visitors can browse the list and open tracks to listen.",
+      "tags": [
+        "music"
+      ],
+      "thumb": "thumbs/tracks.webp"
+    },
+    {
+      "name": "wasm-dot-renderer",
+      "url": "https://barafael.github.io/wasm-dot-renderer/",
+      "repo_url": "https://github.com/barafael/wasm-dot-renderer",
+      "description": null,
+      "language": "HTML",
+      "stars": 1,
+      "created_at": "2023-07-16T20:52:40Z",
+      "pushed_at": "2023-07-16T20:54:45Z",
+      "tagline": "Render Graphviz DOT graphs in the browser with WASM",
+      "blurb": "Paste a DOT graph description into the text box, or load the built-in example, and press Process to render it. The rendering runs client-side through WebAssembly.",
+      "tags": [
+        "tool",
+        "visualization"
+      ],
+      "thumb": "thumbs/wasm-dot-renderer.webp"
+    },
+    {
+      "name": "twir-qotw",
+      "url": "https://barafael.github.io/twir-qotw/",
+      "repo_url": "https://github.com/barafael/twir-qotw",
+      "description": "Collect \"Quotes of the Week\" from \"This Week in Rust\"",
+      "language": "HTML",
+      "stars": 2,
+      "created_at": "2024-03-28T21:36:19Z",
+      "pushed_at": "2024-03-28T21:55:55Z",
+      "tagline": "Every Quote of the Week from This Week in Rust, in one page",
+      "blurb": "Read the Quotes of the Week collected from the This Week in Rust newsletter, each labelled with its source issue file and attributed to its author. Quotes range from 2017 to 2023.",
+      "tags": [
+        "writing",
+        "data"
+      ],
+      "thumb": "thumbs/twir-qotw.webp"
+    },
+    {
+      "name": "test2",
+      "url": "https://barafael.github.io/test2/",
+      "repo_url": "https://github.com/barafael/test2",
+      "description": null,
+      "language": null,
+      "stars": 0,
+      "created_at": "2025-02-20T16:39:37Z",
+      "pushed_at": "2025-02-20T16:45:50Z",
+      "tagline": "Test page for a GitHub Pages docs site template",
+      "blurb": "A placeholder site built from a Markdown docs template for GitHub Pages. It shows a documentation page with About, Features and Limitations sections and a menu of links.",
+      "tags": [
+        "writing"
+      ],
+      "thumb": "thumbs/test2.webp"
+    },
+    {
+      "name": "bevy-egui-wallpaper-generator",
+      "url": "https://barafael.github.io/bevy-egui-wallpaper-generator/",
+      "repo_url": "https://github.com/barafael/bevy-egui-wallpaper-generator",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-03-05T19:27:23Z",
+      "pushed_at": "2026-10-11T20:09:26Z",
+      "tagline": "Random generative wallpapers from expression trees, with live sliders",
+      "blurb": "Generate colourful animated patterns from random expression trees and press Space for a new one. A side panel sets tree depth, grammar weights, animation speed and resolution; built in Rust with Bevy and egui.",
+      "tags": [
+        "graphics",
+        "tool"
+      ],
+      "thumb": "thumbs/bevy-egui-wallpaper-generator.webp"
+    },
+    {
+      "name": "btl",
+      "url": "https://barafael.github.io/btl/",
+      "repo_url": "https://github.com/barafael/btl",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-03-10T21:07:13Z",
+      "pushed_at": "2026-03-21T18:38:39Z",
+      "tagline": "A multiplayer space shooter prototype with a team lobby",
+      "blurb": "A top-down space game with a red versus blue lobby where players ready up and switch ship class, such as Interceptor. The HUD shows health, fuel, ammo and a radar; written in Rust.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/btl.webp"
+    },
+    {
+      "name": "gnils",
+      "url": "https://barafael.github.io/gnils/",
+      "repo_url": "https://github.com/barafael/gnils",
+      "description": "Bevy port of the linux slingshot game",
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-03-13T20:34:02Z",
+      "pushed_at": "2026-10-11T20:09:20Z",
+      "tagline": "Two-player gravity slingshot game, a Bevy port of the Linux classic",
+      "blurb": "Take turns setting angle and power to fire missiles that curve around planets, in hotseat or peer-to-peer WebRTC multiplayer with room lobbies. A Rust and Bevy rewrite of Slingshot that runs in the browser.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/gnils.webp"
+    },
+    {
+      "name": "flexplore",
+      "url": "https://barafael.github.io/flexplore/",
+      "repo_url": "https://github.com/barafael/flexplore",
+      "description": null,
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-03-17T14:04:50Z",
+      "pushed_at": "2026-10-11T20:09:22Z",
+      "tagline": "Interactive flexbox and grid layout explorer with code export",
+      "blurb": "Build node trees, tweak flexbox and CSS Grid properties and watch the layout update live. Export equivalent code for Bevy, HTML/CSS, Tailwind, SwiftUI and more, or edit together over WebRTC.",
+      "tags": [
+        "tool",
+        "visualization"
+      ],
+      "thumb": "thumbs/flexplore.webp"
+    },
+    {
+      "name": "quecksilber",
+      "url": "https://barafael.github.io/quecksilber/",
+      "repo_url": "https://github.com/barafael/quecksilber",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-03-24T22:28:33Z",
+      "pushed_at": "2026-04-13T09:40:41Z",
+      "tagline": "Widget gallery of black-and-white cockpit instrument gauges",
+      "blurb": "A demo page showing dials, attitude indicators, toggle switches and rotary knobs drawn as aircraft-style instrument panels, with a Widget Gallery button. Written in Rust.",
+      "tags": [
+        "library",
+        "graphics"
+      ],
+      "thumb": "thumbs/quecksilber.webp"
+    },
+    {
+      "name": "BIRBS",
+      "url": "https://barafael.github.io/BIRBS/",
+      "repo_url": "https://github.com/barafael/BIRBS",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-04-05T19:47:23Z",
+      "pushed_at": "2026-04-07T07:16:42Z",
+      "tagline": "Flocking bird simulation with adjustable boids parameters",
+      "blurb": "Watch a flock of birds swarm across the screen and tune it live: count, separation, alignment and cohesion radii and weights, field of view, speed limits and boundary behaviour. Built in Rust.",
+      "tags": [
+        "visualization",
+        "graphics"
+      ],
+      "thumb": "thumbs/BIRBS.webp"
+    },
+    {
+      "name": "kernel-panic-bevy",
+      "url": "https://barafael.github.io/kernel-panic-bevy/",
+      "repo_url": "https://github.com/barafael/kernel-panic-bevy",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-04-18T12:47:07Z",
+      "pushed_at": "2026-11-20T12:13:10Z",
+      "tagline": "Rust and Bevy remake of the Kernel Panic real-time strategy game",
+      "blurb": "Play a remake of the Spring RTS game Kernel Panic in the browser, with 28 maps and lockstep multiplayer over WebRTC. Built in Rust with Bevy and also runs natively.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/kernel-panic-bevy.webp"
+    },
+    {
+      "name": "omdurman",
+      "url": "https://barafael.github.io/omdurman/",
+      "repo_url": "https://github.com/barafael/omdurman",
+      "description": "Remember Gordon!",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-05-09T20:59:24Z",
+      "pushed_at": "2026-11-22T20:32:41Z",
+      "tagline": "Digital edition of the Battle of Omdurman board game",
+      "blurb": "Play Remember Gordon!, the 1982 board game of Kitchener's army against the Khalifa's Dervishes, in the browser, peer to peer or against an AI. Built in Rust with Bevy, with each rule traced back to the printed rulebook.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/omdurman.webp"
+    },
+    {
+      "name": "halreslib-iced",
+      "url": "https://barafael.github.io/halreslib-iced/",
+      "repo_url": "https://github.com/barafael/halreslib-iced",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-08-27T21:37:14Z",
+      "pushed_at": "2026-09-10T19:46:39Z",
+      "tagline": "Searchable, filterable table of 2,060 Rust resources",
+      "blurb": "A paged table of Rust links with domain, title, URL and description columns. Search across everything, filter each column, and show or hide columns. Written in Rust with the iced GUI toolkit.",
+      "tags": [
+        "data",
+        "tool"
+      ],
+      "thumb": "thumbs/halreslib-iced.webp"
+    },
+    {
+      "name": "chinese-checke.rs",
+      "url": "https://barafael.github.io/chinese-checke.rs/",
+      "repo_url": "https://github.com/barafael/chinese-checke.rs",
+      "description": "Chinese Checkers/Halma game. Built from these laws: https://barafael.github.io/chinese-checke.rs/laws/",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-08-29T20:49:32Z",
+      "pushed_at": "2026-11-09T11:28:17Z",
+      "tagline": "Chinese Checkers with a formally specified rules engine",
+      "blurb": "Play Chinese Checkers solo against an engine, hotseat, or in a shared room over WebRTC. Rules are generated from a written specification and checked with Kani proofs; the Bevy front-end only offers legal destinations.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/chinese-checke.rs.webp"
+    },
+    {
+      "name": "elmore",
+      "url": "https://barafael.github.io/elmore/",
+      "repo_url": "https://github.com/barafael/elmore",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-08-30T11:31:55Z",
+      "pushed_at": "2026-08-30T15:34:21Z",
+      "tagline": "A minimal Elm-style web framework in Rust and WebAssembly",
+      "blurb": "A gallery of small example apps (counter, todo, stopwatch, chat, tic-tac-toe and more) built with elmore. Apps are a Model, update and view; the renderer patches the live DOM without a virtual DOM.",
+      "tags": [
+        "library"
+      ],
+      "thumb": "thumbs/elmore.webp"
+    },
+    {
+      "name": "aces",
+      "url": "https://barafael.github.io/aces/",
+      "repo_url": "https://github.com/barafael/aces",
+      "description": "Ace Combat–inspired P2P flight combat game in Rust + Bevy (native + wasm)",
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-09-27T19:50:32Z",
+      "pushed_at": "2026-10-17T11:18:42Z",
+      "tagline": "Ace Combat-inspired peer-to-peer flight combat game",
+      "blurb": "A flight combat game inspired by Ace Combat, built in Rust with Bevy for native and WebAssembly, with peer-to-peer play. The page shows a 3D scene with a grid ground plane under a hazy sky.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/aces.webp"
+    },
+    {
+      "name": "sinephonic",
+      "url": "https://barafael.github.io/sinephonic/",
+      "repo_url": "https://github.com/barafael/sinephonic",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-09-27T20:58:46Z",
+      "pushed_at": "2026-09-27T21:36:06Z",
+      "tagline": "Chord Anatomy: a one-screen chord voicing analyser",
+      "blurb": "Enter or click a chord voicing and see its readings, intervals, roughness, waveforms, spectrum and pitch-class clocks, and hear it play. The analysis is Rust compiled to WebAssembly under a plain JavaScript front end.",
+      "tags": [
+        "music",
+        "visualization"
+      ],
+      "thumb": "thumbs/sinephonic.webp"
+    },
+    {
+      "name": "cake",
+      "url": "https://barafael.github.io/cake/",
+      "repo_url": "https://github.com/barafael/cake",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-09-28T21:27:11Z",
+      "pushed_at": "2026-10-17T11:20:23Z",
+      "tagline": "Real-time strategy game for up to eight players on a ring",
+      "blurb": "Play a real-time strategy game on a ring, with up to eight players, bots, and peer-to-peer rooms joined by link. Built in Rust with Bevy for desktop and the browser.",
+      "tags": [
+        "game"
+      ],
+      "thumb": "thumbs/cake.webp"
+    },
+    {
+      "name": "document-formulas",
+      "url": "https://barafael.github.io/document-formulas/",
+      "repo_url": "https://github.com/barafael/document-formulas",
+      "description": "Proc Macro to translate Rust mathematical formulas (in source code) to katex mathematical formulas in doc comments.",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-09-29T09:31:39Z",
+      "pushed_at": "2026-10-17T11:19:09Z",
+      "tagline": "Proc macro that renders Rust formulas as KaTeX in rustdoc",
+      "blurb": "Rendered rustdoc for the document_formulas crate, whose #[formula_doc] macro lifts arithmetic in function bodies into KaTeX formulas. Includes example crates such as a Kalman filter and projectile ballistics.",
+      "tags": [
+        "library"
+      ],
+      "thumb": "thumbs/document-formulas.webp"
+    },
+    {
+      "name": "voicing-atlas",
+      "url": "https://barafael.github.io/voicing-atlas/",
+      "repo_url": "https://github.com/barafael/voicing-atlas",
+      "description": "All 55,455 two-octave voicing shapes as a playable tree and lattice, with common jazz voicings marked",
+      "language": "HTML",
+      "stars": 1,
+      "created_at": "2026-09-30T19:49:38Z",
+      "pushed_at": "2026-09-30T20:14:29Z",
+      "tagline": "All 55,455 two-octave voicing shapes as a playable tree and lattice",
+      "blurb": "Browse every voicing with a fixed bass and up to five more notes, colour the tree by roughness, periodicity or scale, and click any shape to hear it. 135 common jazz voicings are marked and compared with the rest.",
+      "tags": [
+        "music",
+        "visualization"
+      ],
+      "thumb": "thumbs/voicing-atlas.webp"
+    },
+    {
+      "name": "bavovniatko",
+      "url": "https://barafael.github.io/bavovniatko/",
+      "repo_url": "https://github.com/barafael/bavovniatko",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-10-02T20:04:47Z",
+      "pushed_at": "2026-11-24T22:30:24Z",
+      "tagline": "Cited knowledge base and war game on the Russo-Ukrainian war",
+      "blurb": "A browser explorer for about 11,900 cited claims with search, dossiers, map and graph views, running SurrealDB entirely client-side. The repository also holds a Bevy game of single historical episodes.",
+      "tags": [
+        "data",
+        "game"
+      ],
+      "thumb": "thumbs/bavovniatko.webp"
+    },
+    {
+      "name": "demolition",
+      "url": "https://barafael.github.io/demolition/",
+      "repo_url": "https://github.com/barafael/demolition",
+      "description": "Physics demolition sandbox and level editor in Bevy + Avian; Pong is one preset",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-10-06T08:23:31Z",
+      "pushed_at": "2026-10-17T11:18:51Z",
+      "tagline": "A 2D physics demolition sandbox and level editor, with a Pong preset",
+      "blurb": "Build levels from rigid cells joined by bonds that bend and snap, in materials from glass to TNT, then play them or edit together in a shared room. Built with Bevy and Avian 2D, compiled to WASM.",
+      "tags": [
+        "game",
+        "tool"
+      ],
+      "thumb": "thumbs/demolition.webp"
+    },
+    {
+      "name": "chord-graph",
+      "url": "https://barafael.github.io/chord-graph/",
+      "repo_url": "https://github.com/barafael/chord-graph",
+      "description": "A trie of chord voicings in SurrealDB, with a browser app for walking it one note at a time",
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-10-07T22:09:13Z",
+      "pushed_at": "2026-10-17T11:18:46Z",
+      "tagline": "Walk a trie of chord voicings one note at a time",
+      "blurb": "Start from a bass note, tap semitones to add notes and hear each voicing as it grows. The trie was generated in SurrealDB and exported as static JSON for a client-side Leptos app.",
+      "tags": [
+        "music",
+        "visualization"
+      ],
+      "thumb": "thumbs/chord-graph.webp"
+    },
+    {
+      "name": "drinsider",
+      "url": "https://barafael.github.io/drinsider/",
+      "repo_url": "https://github.com/barafael/drinsider",
+      "description": "Analyze ELF binaries like a normal person: binsider's keyboard-driven ELF analyzer as a native and web window (egui)",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-10-08T23:35:40Z",
+      "pushed_at": "2026-10-17T11:18:56Z",
+      "tagline": "A windowed, keyboard-driven ELF binary analyzer, ported from binsider",
+      "blurb": "Inspect a sample ELF binary or drop in your own: file info, headers, symbols, strings and a hexdump in tabs. Built with egui as a native app and a WASM web build.",
+      "tags": [
+        "tool",
+        "desktop"
+      ],
+      "thumb": "thumbs/drinsider.webp"
+    },
+    {
+      "name": "sleepy",
+      "url": "https://barafael.github.io/sleepy/",
+      "repo_url": "https://github.com/barafael/sleepy",
+      "description": null,
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-10-22T12:49:58Z",
+      "pushed_at": "2026-11-19T11:00:30Z",
+      "tagline": "A countdown timer that puts the machine to sleep",
+      "blurb": "Type a duration like 30 min or a clock time like 23:45 and count down; the browser demo sends a notification and keeps the display awake. The same egui window runs natively and as WASM, next to a terminal app.",
+      "tags": [
+        "tool",
+        "desktop"
+      ],
+      "thumb": "thumbs/sleepy.webp"
+    },
+    {
+      "name": "wesl-shadertoy",
+      "url": "https://barafael.github.io/wesl-shadertoy/",
+      "repo_url": "https://github.com/barafael/wesl-shadertoy",
+      "description": null,
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-10-22T21:44:40Z",
+      "pushed_at": "2026-11-26T20:54:30Z",
+      "tagline": "A Shadertoy-style live shader playground for WESL",
+      "blurb": "Edit a fullscreen fragment shader and recompile it live, with 42 examples, tweakable constants, an Evolve mode, a LYGIA browser and share links. Built on Bevy and egui, in the browser as WASM.",
+      "tags": [
+        "graphics",
+        "tool"
+      ],
+      "thumb": "thumbs/wesl-shadertoy.webp"
+    },
+    {
+      "name": "niri-dash",
+      "url": "https://barafael.github.io/niri-dash/",
+      "repo_url": "https://github.com/barafael/niri-dash",
+      "description": "A fullscreen widget dashboard for niri (and KDE Plasma): clock, calendar, windows, Wi-Fi, Bluetooth, power, tray and more, with a Plasma-style edit mode",
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-11-02T19:09:22Z",
+      "pushed_at": "2026-12-04T22:24:16Z",
+      "tagline": "A fullscreen widget dashboard for niri and KDE Plasma",
+      "blurb": "Try the dashboard in the browser on simulated data: clock, calendar, Wi-Fi, system stats and more, rearranged in an edit mode with colour schemes and styles. Built in Rust with Slint on Wayland layer-shell.",
+      "tags": [
+        "desktop",
+        "tool"
+      ],
+      "thumb": "thumbs/niri-dash.webp"
+    },
+    {
+      "name": "jsynchronized",
+      "url": "https://barafael.github.io/jsynchronized/",
+      "repo_url": "https://github.com/barafael/jsynchronized",
+      "description": "Java's synchronized keyword, ported faithfully to Rust, against everyone's advice.",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-11-03T22:50:32Z",
+      "pushed_at": "2026-11-03T23:08:38Z",
+      "tagline": "Java's synchronized keyword ported to Rust, as a joke crate",
+      "blurb": "A JDK 8-style Javadoc site for a Rust crate that gives every object a Java monitor, with a feature matrix, example projects and a comparison with idiomatic Rust. Monitors live in a global HashMap keyed by object address.",
+      "tags": [
+        "library",
+        "language"
+      ],
+      "thumb": "thumbs/jsynchronized.webp"
+    },
+    {
+      "name": "picolink",
+      "url": "https://barafael.github.io/picolink/",
+      "repo_url": "https://github.com/barafael/picolink",
+      "description": "RP2040 firmware with a sensor and an actuator, controlled over postcard-rpc from a Dioxus server and UI or a leptos WebUSB page",
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-11-13T19:55:12Z",
+      "pushed_at": "2026-11-19T11:14:51Z",
+      "tagline": "Control an RP2040 sensor and actuator from the browser over WebUSB",
+      "blurb": "A Leptos page that connects straight to a Raspberry Pi Pico over WebUSB, using postcard-rpc, to read its sensor and switch its actuator. The firmware is Rust on embassy, with a Dioxus server and UI as an alternative.",
+      "tags": [
+        "embedded",
+        "tool"
+      ],
+      "thumb": "thumbs/picolink.webp"
+    },
+    {
+      "name": "theremin",
+      "url": "https://barafael.github.io/theremin/",
+      "repo_url": "https://github.com/barafael/theremin",
+      "description": "A theremin you play with your bare hands in front of a webcam. Rust: hand tracking with ONNX Runtime, Slint UI, desktop and browser (wasm).",
+      "language": "Rust",
+      "stars": 1,
+      "created_at": "2026-11-18T21:22:34Z",
+      "pushed_at": "2026-11-19T00:10:56Z",
+      "tagline": "A theremin you play with your hands in front of a webcam",
+      "blurb": "Play it in the browser: one hand sets pitch, the other volume, over a note grid drawn on the camera picture. Rust compiled to WebAssembly, with MediaPipe hand models on ONNX Runtime, a Slint UI and Web Audio synth.",
+      "tags": [
+        "music",
+        "graphics"
+      ],
+      "thumb": "thumbs/theremin.webp"
+    },
+    {
+      "name": "uberkarte",
+      "url": "https://barafael.github.io/uberkarte/",
+      "repo_url": "https://github.com/barafael/uberkarte",
+      "description": "A 2026 successor to HyperCard: the design corpus (SurrealDB, explorable in the browser) and a Rust prototype with a HyperTalk-like language",
+      "language": "SurrealQL",
+      "stars": 0,
+      "created_at": "2026-11-19T23:35:05Z",
+      "pushed_at": "2026-11-20T11:53:15Z",
+      "tagline": "A HyperCard and HyperTalk knowledge graph you can query in the browser",
+      "blurb": "Run preset questions or your own SurrealQL in a notebook over a corpus of HyperCard concepts, keywords, code samples and sources. SurrealDB 4 runs as WebAssembly in the page, and a link opens a Rust player for the successor prototype.",
+      "tags": [
+        "data",
+        "visualization",
+        "language"
+      ],
+      "thumb": "thumbs/uberkarte.webp"
+    },
+    {
+      "name": "contaminate",
+      "url": "https://barafael.github.io/contaminate/",
+      "repo_url": "https://github.com/barafael/contaminate",
+      "description": "Sprinkle static strings from a wordlist into Rust binaries, for testing binary-inspection tools",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-11-22T18:32:32Z",
+      "pushed_at": "2026-11-22T20:21:01Z",
+      "tagline": "A Rust macro that embeds test strings in binaries",
+      "blurb": "The demo page fetches its own WebAssembly module and finds the four contaminate!() copies in it, then offers a playground for wordlists, encodings and XOR keys. It also runs the analyze scanner on files in your browser.",
+      "tags": [
+        "library",
+        "tool"
+      ],
+      "thumb": "thumbs/contaminate.webp"
+    },
+    {
+      "name": "ronzheimer-gaestekarte",
+      "url": "https://barafael.github.io/ronzheimer-gaestekarte/",
+      "repo_url": "https://github.com/barafael/ronzheimer-gaestekarte",
+      "description": "Die Gäste des Ronzheimer-Podcasts als 3D-Punktwolke und SurrealQL-Notizbuch — Leptos + SurrealDB/WASM, statisch im Browser.",
+      "language": "SurrealQL",
+      "stars": 0,
+      "created_at": "2026-12-07T04:42:58Z",
+      "pushed_at": "2026-12-09T09:51:35Z",
+      "tagline": "Podcast guests plotted on three political axes, with a SurrealQL notebook",
+      "blurb": "Explore guests of the RONZHEIMER. and {ungeskriptet} podcasts as 2D projections or a 3D point cloud, and open a dossier with sources for each. Built with Leptos, with SurrealDB running as WebAssembly in a web worker. The page is in German.",
+      "tags": [
+        "visualization",
+        "data"
+      ],
+      "thumb": "thumbs/ronzheimer-gaestekarte.webp"
+    }
+  ]
+}

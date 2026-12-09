@@ -1,0 +1,5 @@
+# Repositories to leave out of the showcase, one name per line.
+# Every repository of the owner with GitHub Pages enabled is listed unless it appears here.
+# `curator sync` re-reads this file; ignored projects keep their data in the database
+# (marked `listed = false`), so removing a line brings a project back with its blurb intact.
+

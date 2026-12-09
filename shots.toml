@@ -1,0 +1,45 @@
+# Per-project screenshot settings for `curator shoot`. Every key is optional.
+#
+#   wait  = seconds to let the page run before the shot (default below)
+#   path  = appended to the Pages URL, e.g. "#/demo" or "?autoplay=1"
+#   width, height = viewport size (default 1280×800)
+#   webgpu = false  hides WebGPU so the app falls back to WebGL2 (for apps that fail under it)
+#
+# A hand-made image at thumbs/manual/<name>.png (or .jpg/.webp) wins over the screenshot.
+
+[default]
+wait = 6
+
+# WASM apps with large binaries (Bevy, Slint, SurrealDB) need longer to start.
+[project.aces]
+wait = 20
+[project.gnils]
+wait = 15
+[project.flexplore]
+wait = 15
+[project.kernel-panic-bevy]
+wait = 15
+[project.bevy-egui-wallpaper-generator]
+wait = 25
+[project.demolition]
+wait = 15
+[project.BIRBS]
+wait = 15
+[project.quecksilber]
+wait = 25
+[project.theremin]
+wait = 15
+[project.ronzheimer-gaestekarte]
+wait = 20
+[project.uberkarte]
+wait = 15
+[project.cake]
+wait = 25
+[project.btl]
+wait = 20
+[project.omdurman]
+wait = 20
+# Under SwiftShader WebGPU it hits a validation error (storage buffer aliasing); WebGL2 works.
+[project.wesl-shadertoy]
+wait = 20
+webgpu = false
