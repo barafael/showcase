@@ -6,6 +6,7 @@
 //! curator context <dir>         per-project briefs for the annotating agent (README, metadata)
 //! curator annotate <file.json>… the agent's tagline, blurb and tags → database
 //! curator shoot                 Chromium screenshots → crates/site/public/thumbs/*.webp
+//! curator check [--issues]     visit every site: errors, failed loads, blank pages (→ issues)
 //! curator export                database → data/showcase.surql (committed) + site JSON
 //! curator import                rebuild ./showcase.db from data/showcase.surql
 //! curator sql '<SurrealQL>'     ad-hoc query, e.g. "SELECT VALUE name FROM project WHERE tag:game INSIDE tags"
@@ -14,6 +15,7 @@
 //! The database is a working copy: `data/showcase.surql` is what git keeps, and a missing
 //! `showcase.db` is rebuilt from it on first use.
 
+mod check;
 mod db;
 mod github;
 mod shoot;
@@ -63,6 +65,14 @@ enum Cmd {
         all: bool,
         #[arg(long, num_args = 1..)]
         only: Vec<String>,
+    },
+    /// Visit every listed site and report errors, failed loads and blank pages (work/health.md).
+    Check {
+        #[arg(long, num_args = 1..)]
+        only: Vec<String>,
+        /// Open, update and close `site-health` issues in the showcase repository.
+        #[arg(long)]
+        issues: bool,
     },
     /// Write data/showcase.surql and crates/site/data/showcase.json.
     Export,
@@ -116,6 +126,7 @@ async fn main() -> Result<()> {
         Cmd::Context { dir, all, only } => context(&db, &dir, all, &only).await,
         Cmd::Annotate { files } => annotate(&db, &files).await,
         Cmd::Shoot { all, only } => shoot::run(&db, all, &only).await,
+        Cmd::Check { only, issues } => check::run(&db, &only, issues).await,
         Cmd::Export => export(&db).await,
         Cmd::Sql { query } => {
             println!("{}", serde_json::to_string_pretty(&q(&db, &query).await?)?);
@@ -202,8 +213,9 @@ async fn sync(db: &Db, given: Option<String>) -> Result<()> {
     q(
         db,
         &format!(
-            "UPSERT meta:showcase MERGE {{ owner: {} }};",
-            serde_json::to_string(&owner)?
+            "UPSERT meta:showcase MERGE {{ owner: {}, repo: {} }};",
+            serde_json::to_string(&owner)?,
+            serde_json::to_string(&own_repo())?
         ),
     )
     .await?;
@@ -227,6 +239,33 @@ async fn sync(db: &Db, given: Option<String>) -> Result<()> {
         );
     }
     Ok(())
+}
+
+/// This repository's name: from GITHUB_REPOSITORY in Actions, else the `origin` remote.
+fn own_repo() -> String {
+    if let Ok(r) = std::env::var("GITHUB_REPOSITORY") {
+        return r.rsplit('/').next().unwrap_or(&r).to_owned();
+    }
+    std::process::Command::new("git")
+        .args([
+            "-C",
+            &root().to_string_lossy(),
+            "remote",
+            "get-url",
+            "origin",
+        ])
+        .output()
+        .ok()
+        .and_then(|o| String::from_utf8(o.stdout).ok())
+        .and_then(|u| {
+            u.trim()
+                .trim_end_matches(".git")
+                .rsplit(['/', ':'])
+                .next()
+                .map(str::to_owned)
+        })
+        .filter(|r| !r.is_empty())
+        .unwrap_or_else(|| "showcase".into())
 }
 
 async fn status(db: &Db) -> Result<()> {
@@ -464,14 +503,31 @@ async fn export(db: &Db) -> Result<()> {
             p.thumb = None;
         }
     }
-    let generated = q(db, "RETURN <string> time::now();").await?;
-    let showcase = model::Showcase {
+    let json_path = root.join("crates/site/data/showcase.json");
+    let mut showcase = model::Showcase {
         owner: owner.as_str().unwrap_or_default().to_owned(),
-        generated: generated.as_str().unwrap_or_default().to_owned(),
+        generated: String::new(),
         tags,
         projects,
     };
-    let json_path = root.join("crates/site/data/showcase.json");
+    // Keep the old date when nothing else changed, so a no-op update leaves no diff.
+    let previous: Option<model::Showcase> = std::fs::read_to_string(&json_path)
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok());
+    showcase.generated = match previous {
+        Some(p)
+            if p.tags == showcase.tags
+                && p.projects == showcase.projects
+                && p.owner == showcase.owner =>
+        {
+            p.generated
+        }
+        _ => q(db, "RETURN <string> time::now();")
+            .await?
+            .as_str()
+            .unwrap_or_default()
+            .to_owned(),
+    };
     std::fs::write(&json_path, serde_json::to_string_pretty(&showcase)? + "\n")?;
     let missing: Vec<&str> = showcase
         .projects

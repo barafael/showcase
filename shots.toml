@@ -4,11 +4,19 @@
 #   path  = appended to the Pages URL, e.g. "#/demo" or "?autoplay=1"
 #   width, height = viewport size (default 1280×800)
 #   webgpu = false  hides WebGPU so the app falls back to WebGL2 (for apps that fail under it)
+#   ignore_console = ["substring", …]  `curator check` does not count messages containing these
+#                    (the [default] list applies to every project, a project's list adds to it)
 #
 # A hand-made image at thumbs/manual/<name>.png (or .jpg/.webp) wins over the screenshot.
 
 [default]
 wait = 6
+ignore_console = [
+  # Pages without <link rel=icon>: Chrome asks the user site for one.
+  "barafael.github.io/favicon.ico",
+  # winit (Bevy, egui) throws this on purpose to leave its event loop.
+  "Using exceptions for control flow, don't mind me",
+]
 
 # WASM apps with large binaries (Bevy, Slint, SurrealDB) need longer to start.
 [project.aces]

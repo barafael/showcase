@@ -241,106 +241,108 @@ fn App(data: Showcase) -> impl IntoView {
     let filtering = move || !query.get().trim().is_empty() || !selected.get().is_empty();
 
     view! {
-        <header class="masthead">
-            <p class="eyebrow">
-                <a href=format!("https://github.com/{owner}") target="_blank" rel="noopener">{owner.clone()}</a>
-                " · GitHub Pages"
-            </p>
-            <h1>"Showcase"</h1>
-            <p class="lede">
-                {total} " projects published on the web, " {first_year} "–" {last_year}
-                ". Games, music tools, visualizations and Rust experiments — most of them run right in your browser."
-            </p>
-        </header>
+            <header class="masthead">
+                <p class="eyebrow">
+                    <a href=format!("https://github.com/{owner}") target="_blank" rel="noopener">{owner.clone()}</a>
+                    " · GitHub Pages"
+                </p>
+                <h1>"Showcase"</h1>
+                <p class="lede">
+                    {total} " projects published on the web, " {first_year} "–" {last_year}
+                    ". Games, music tools, visualizations and Rust experiments — most of them run right in your browser."
+                </p>
+            </header>
 
-        <section class="controls" aria-label="Search and filter">
-            <div class="searchrow">
-                <label class="search">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-                    <input
-                        type="search"
-                        placeholder="Search projects, tags, languages…"
-                        aria-label="Search projects"
-                        autocomplete="off"
-                        spellcheck="false"
-                        node_ref=search_ref
-                        prop:value=move || query.get()
-                        on:input=move |ev| set_query.set(event_target_value(&ev))
-                    />
-                    <kbd>"/"</kbd>
-                </label>
-                <div class="sort" role="group" aria-label="Order">
-                    <button class:on=move || !oldest.get() on:click=move |_| set_oldest.set(false)>"Newest first"</button>
-                    <button class:on=move || oldest.get() on:click=move |_| set_oldest.set(true)>"Oldest first"</button>
+            <section class="controls" aria-label="Search and filter">
+                <div class="searchrow">
+                    <label class="search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                        <input
+                            type="search"
+                            placeholder="Search projects, tags, languages…"
+                            aria-label="Search projects"
+                            autocomplete="off"
+                            spellcheck="false"
+                            node_ref=search_ref
+                            prop:value=move || query.get()
+                            on:input=move |ev| set_query.set(event_target_value(&ev))
+                        />
+                        <kbd>"/"</kbd>
+                    </label>
+                    <div class="sort" role="group" aria-label="Order">
+                        <button class:on=move || !oldest.get() on:click=move |_| set_oldest.set(false)>"Newest first"</button>
+                        <button class:on=move || oldest.get() on:click=move |_| set_oldest.set(true)>"Oldest first"</button>
+                    </div>
                 </div>
-            </div>
-            <div class="chips">
-                {move || tags.get_value().into_iter().map(|t| {
-                    let id = t.id.clone();
-                    let id2 = t.id.clone();
-                    let id3 = t.id.clone();
-                    let count = Memo::new(move |_| projects.with_value(|ps| by_query.get().iter().filter(|&&i| ps[i].tags.contains(&id3)).count()));
-                    view! {
-                        <button
-                            class="chip"
-                            class:on=move || selected.get().contains(&id)
-                            class:zero=move || count.get() == 0
-                            title=t.description.clone()
-                            aria-pressed=move || selected.get().contains(&id2).to_string()
-                            on:click=move |_| toggle_tag.run(t.id.clone())
-                        >
-                            {t.label.clone()} <span class="n">{count}</span>
-                        </button>
-                    }
-                }).collect_view()}
-                <Show when=filtering>
-                    <button class="clear" on:click=move |_| { set_query.set(String::new()); set_selected.set(BTreeSet::new()); }>
-                        "Clear filters"
-                    </button>
-                </Show>
-            </div>
-            <p class="status" aria-live="polite">
-                {move || {
-                    let n = visible.get().len();
-                    if filtering() { format!("{n} of {total} projects") } else { format!("All {total} projects") }
-                }}
-            </p>
-        </section>
-
-        <main>
-            <Show
-                when=move || !visible.get().is_empty()
-                fallback=move || view! {
-                    <p class="empty">"Nothing matches. Try fewer words or tags."</p>
-                }
-            >
-                <For
-                    each=move || groups.get()
-                    key=|(year, idx)| (year.clone(), idx.clone())
-                    children=move |(year, idx)| {
+                <div class="chips">
+                    {move || tags.get_value().into_iter().map(|t| {
+                        let id = t.id.clone();
+                        let id2 = t.id.clone();
+                        let id3 = t.id.clone();
+                        let count = Memo::new(move |_| projects.with_value(|ps| by_query.get().iter().filter(|&&i| ps[i].tags.contains(&id3)).count()));
                         view! {
-                            <section class="year">
-                                <h2>{year}</h2>
-                                <div class="grid">
-                                    {idx.into_iter().map(|i| {
-                                        let p = projects.with_value(|ps| ps[i].clone());
-                                        view! { <Card p tags selected toggle_tag/> }
-                                    }).collect_view()}
-                                </div>
-                            </section>
+                            <button
+                                class="chip"
+                                class:on=move || selected.get().contains(&id)
+                                class:zero=move || count.get() == 0
+                                title=t.description.clone()
+                                aria-pressed=move || selected.get().contains(&id2).to_string()
+                                on:click=move |_| toggle_tag.run(t.id.clone())
+                            >
+                                {t.label.clone()} <span class="n">{count}</span>
+                            </button>
                         }
-                    }
-                />
-            </Show>
-        </main>
+                    }).collect_view()}
+                    <Show when=filtering>
+                        <button class="clear" on:click=move |_| { set_query.set(String::new()); set_selected.set(BTreeSet::new()); }>
+                            "Clear filters"
+                        </button>
+                    </Show>
+                </div>
+                <p class="status" aria-live="polite">
+                    {move || {
+                        let n = visible.get().len();
+                        if filtering() { format!("{n} of {total} projects") } else { format!("All {total} projects") }
+                    }}
+                </p>
+            </section>
 
-        <footer>
-            <p>
-                "Built with Leptos from a SurrealDB catalogue · updated " {generated} " · "
-                <a href=source_url target="_blank" rel="noopener">"source"</a>
-            </p>
-        </footer>
-    }
+            <main>
+                <Show
+                    when=move || !visible.get().is_empty()
+                    fallback=move || view! {
+                        <p class="empty">"Nothing matches. Try fewer words or tags."</p>
+                    }
+                >
+                    <For
+                        each=move || groups.get()
+                        key=|(year, idx)| (year.clone(), idx.clone())
+                        children=move |(year, idx)| {
+                            view! {
+                                <section class="year">
+                                    <h2>{year}</h2>
+                                    <div class="grid">
+                                        {idx.into_iter().map(|i| {
+                                            let p = projects.with_value(|ps| ps[i].clone());
+                                            view! { <Card p tags selected toggle_tag/> }
+                                        }).collect_view()}
+                                    </div>
+                                </section>
+                            }
+                        }
+                    />
+                </Show>
+            </main>
+
+            <footer>
+                <p>
+                    "Built with Leptos from a SurrealDB catalogue · updated " {generated} " · "
+    <a href=source_url target="_blank" rel="noopener">"source"</a> " · "
+                    <a href=format!("https://{}.github.io/", data.owner) target="_blank" rel="noopener">"blog"</a> " · "
+                    <a href=format!("https://{}.github.io/ledger/", data.owner) target="_blank" rel="noopener">"ledger"</a>
+                </p>
+            </footer>
+        }
 }
 
 #[component]

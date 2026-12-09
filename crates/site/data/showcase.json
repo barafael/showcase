@@ -1,6 +1,6 @@
 {
   "owner": "barafael",
-  "generated": "2026-12-09T17:59:31.411933705Z",
+  "generated": "2026-12-09T18:39:11.728712574Z",
   "tags": [
     {
       "id": "game",
@@ -67,7 +67,7 @@
       "language": "HTML",
       "stars": 1,
       "created_at": "2017-10-07T17:58:27Z",
-      "pushed_at": "2026-10-07T18:19:47Z",
+      "pushed_at": "2026-12-09T18:23:01Z",
       "tagline": "Flipped Bits, a blog on Rust, math and hardware",
       "blurb": "Browse posts on Rust, Arduino and Teensy projects, control systems and Fourier transforms, from 2017 to 2025. The site also links to a showcase and a CV.",
       "tags": [
@@ -134,7 +134,7 @@
       "language": "JavaScript",
       "stars": 0,
       "created_at": "2020-09-03T20:05:37Z",
-      "pushed_at": "2020-09-21T09:59:59Z",
+      "pushed_at": "2026-12-09T18:22:45Z",
       "tagline": "A canvas tachometer that shows your tempo in BPM",
       "blurb": "A small HTML canvas gauge that displays a tempo in beats per minute together with its standard deviation, where lower means steadier timing.",
       "tags": [
@@ -666,7 +666,7 @@
       "language": "Rust",
       "stars": 1,
       "created_at": "2026-10-22T21:44:40Z",
-      "pushed_at": "2026-11-26T20:54:30Z",
+      "pushed_at": "2026-12-09T18:24:11Z",
       "tagline": "A Shadertoy-style live shader playground for WESL",
       "blurb": "Edit a fullscreen fragment shader and recompile it live, with 42 examples, tweakable constants, an Evolve mode, a LYGIA browser and share links. Built on Bevy and egui, in the browser as WASM.",
       "tags": [
@@ -803,7 +803,7 @@
       "language": "Rust",
       "stars": 0,
       "created_at": "2026-12-09T17:28:03Z",
-      "pushed_at": "2026-12-09T17:34:16Z",
+      "pushed_at": "2026-12-09T17:59:35Z",
       "tagline": "Every GitHub Pages project on one searchable page",
       "blurb": "Browse screenshots, taglines and blurbs of all published projects, search them and combine tag filters; views are linkable by URL. Built with Leptos, with the data kept in SurrealDB and exported to the site.",
       "tags": [

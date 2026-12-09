@@ -1,0 +1,104 @@
+name: Weekly
+
+# Monday mornings:
+# - update: the whole pipeline (sync → screenshots → agent annotations → export); any change
+#   becomes a pull request on the branch auto/weekly-update, to read before merging.
+# - health: visit every showcased site; open, update or close `site-health` issues here.
+#
+# The agent step needs a secret: CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`) or
+# ANTHROPIC_API_KEY. Without one, new projects arrive without words; run
+# scripts/annotate.sh locally then.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+env:
+  CI: "true"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.98.0
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: curator
+
+      - name: ImageMagick and Claude Code
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick webp >/dev/null
+          convert -list format | grep -i webp
+          npm install -g @anthropic-ai/claude-code >/dev/null
+
+      - name: Sync, screenshots, annotations, export
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: scripts/update.sh 2>&1 | tee work-update.log
+
+      - name: Describe the changes
+        run: |
+          {
+            echo "The weekly update found changes. Read the new words in \`crates/site/data/showcase.json\` before merging; edit a blurb with \`curator sql\` then \`curator export\` on this branch."
+            echo
+            echo '```text'
+            grep -E "^(New|No longer|[0-9]+ repositories|shot |annotated |Exported|Incomplete|::warning)" work-update.log || true
+            echo '```'
+          } > pr-body.md
+          rm work-update.log
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/weekly-update
+          delete-branch: true
+          title: "Weekly showcase update"
+          body-path: pr-body.md
+          commit-message: "Weekly showcase update"
+          add-paths: |
+            data/showcase.surql
+            crates/site/data/showcase.json
+            crates/site/public/thumbs
+
+  health:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.98.0
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: curator
+
+      - name: ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
+
+      - name: Check every site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cargo build --release -q -p curator
+          target/release/curator check --issues
+          cat work/health.md >> "$GITHUB_STEP_SUMMARY"

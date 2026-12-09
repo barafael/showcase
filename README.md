@@ -11,7 +11,7 @@ schema.surql            the SurrealDB schema (project, tag)
 data/showcase.surql     the database, one record per line (committed; `curator import` restores it)
 ignore.txt              repositories to leave out — edit freely
 tags.toml               the tag vocabulary (broad categories) the agent picks from
-shots.toml              per-project screenshot settings (wait time, URL suffix, viewport)
+shots.toml              per-project browser settings (wait, URL suffix, viewport, WebGPU, ignored console messages)
 prompts/annotate.md     the instructions for the annotating agent
 scripts/update.sh       the whole pipeline; scripts/annotate.sh is its agent step
 crates/curator          CLI over the embedded SurrealKV store (./showcase.db, gitignored)
@@ -45,7 +45,29 @@ Every step only does what is missing, so re-running is cheap:
    site compiles in.
 
 Redo one project's words or picture: `scripts/annotate.sh --only aces`, `curator shoot --only aces`.
-Edit a blurb by hand: change its line in `data/showcase.surql`, then `curator import && curator export`.
+
+**Edit words in the database**, then export (the agent never overwrites existing words unless
+asked with `--only`/`--all`):
+
+```sh
+curator sql "UPDATE project:aces SET tagline = 'Dogfights in your browser', tags = [tag:game, tag:graphics]"
+curator sql "UPDATE project:\`chinese-checke.rs\` SET blurb = '…'"   # backticks for names with dots
+curator export
+```
+
+## Weekly automation
+
+`.github/workflows/weekly.yml` runs every Monday (and on demand from the Actions tab):
+
+- **update** runs the pipeline above in Actions and proposes any change as a pull request
+  (branch `auto/weekly-update`), so new projects arrive as a PR to read and merge. The agent step
+  needs a repository secret, `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or
+  `ANTHROPIC_API_KEY`; without one, new projects come without words.
+- **health** runs `curator check --issues`: every listed site is opened in Chromium and checked
+  for an HTTP error, uncaught exceptions, `console.error`, failed loads and a blank page. Each
+  broken site gets one issue here, labelled `site-health`; it is updated when the errors change
+  and closed when the site works again. Harmless known messages go in `ignore_console` in
+  `shots.toml`. Locally, `curator check` writes the same report to `work/health.md`.
 `curator status` shows what each project still lacks; `curator sql "SELECT VALUE name FROM project WHERE tag:game INSIDE tags"` queries the database directly.
 
 Env knobs: `SHOWCASE_MODEL` (default `sonnet`), `SHOWCASE_BATCH`, `SHOWCASE_JOBS`,

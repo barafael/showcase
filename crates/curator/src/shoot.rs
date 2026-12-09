@@ -3,13 +3,14 @@
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
 use futures::{StreamExt, stream};
 use headless_chrome::protocol::cdp::Emulation;
 use headless_chrome::protocol::cdp::Page::CaptureScreenshotFormatOption;
-use headless_chrome::{Browser, LaunchOptions};
+use headless_chrome::{Browser, LaunchOptions, Tab};
 use serde::Deserialize;
 
 use crate::db::{Db, q, rid};
@@ -21,18 +22,29 @@ const PARALLEL: usize = 3;
 
 #[derive(Debug, Default, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct ShotCfg {
+pub(crate) struct ShotCfg {
     wait: Option<u64>,
     path: Option<String>,
     width: Option<u32>,
     height: Option<u32>,
     /// Offer WebGPU (SwiftShader); `false` hides it so apps fall back to WebGL2.
     webgpu: Option<bool>,
+    /// `curator check`: console/network messages containing any of these are not errors.
+    ignore_console: Option<Vec<String>>,
+}
+
+/// How to visit one project, from shots.toml.
+pub(crate) struct Visit {
+    pub wait: Duration,
+    pub path: String,
+    pub size: (u32, u32),
+    pub webgpu: bool,
+    pub ignore_console: Vec<String>,
 }
 
 #[derive(Debug, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Shots {
+pub(crate) struct Shots {
     #[serde(default)]
     default: ShotCfg,
     #[serde(default)]
@@ -40,7 +52,7 @@ struct Shots {
 }
 
 impl Shots {
-    fn load() -> Result<Self> {
+    pub(crate) fn load() -> Result<Self> {
         let path = root().join("shots.toml");
         match std::fs::read_to_string(&path) {
             Ok(t) => toml::from_str(&t).with_context(|| path.display().to_string()),
@@ -48,17 +60,21 @@ impl Shots {
         }
     }
 
-    fn get(&self, name: &str) -> (Duration, String, (u32, u32), bool) {
+    pub(crate) fn get(&self, name: &str) -> Visit {
         let p = self.project.get(name).cloned().unwrap_or_default();
         let d = &self.default;
-        let wait = p.wait.or(d.wait).unwrap_or(6);
-        let path = p.path.or(d.path.clone()).unwrap_or_default();
-        let size = (
-            p.width.or(d.width).unwrap_or(1280),
-            p.height.or(d.height).unwrap_or(800),
-        );
-        let webgpu = p.webgpu.or(d.webgpu).unwrap_or(true);
-        (Duration::from_secs(wait), path, size, webgpu)
+        let mut ignore_console = d.ignore_console.clone().unwrap_or_default();
+        ignore_console.extend(p.ignore_console.unwrap_or_default());
+        Visit {
+            wait: Duration::from_secs(p.wait.or(d.wait).unwrap_or(6)),
+            path: p.path.or(d.path.clone()).unwrap_or_default(),
+            size: (
+                p.width.or(d.width).unwrap_or(1280),
+                p.height.or(d.height).unwrap_or(800),
+            ),
+            webgpu: p.webgpu.or(d.webgpu).unwrap_or(true),
+            ignore_console,
+        }
     }
 }
 
@@ -67,7 +83,10 @@ pub async fn run(db: &Db, all: bool, only: &[String]) -> Result<()> {
         db,
         all,
         only,
-        "thumb IS NONE OR shot_at IS NONE OR shot_at < pushed_at",
+        // Every update pushes the showcase itself, so its own picture is renewed monthly instead.
+        "thumb IS NONE OR shot_at IS NONE \
+         OR (shot_at < pushed_at AND name != meta:showcase.repo) \
+         OR shot_at < time::now() - 4w",
     )
     .await?;
     if rows.is_empty() {
@@ -84,7 +103,13 @@ pub async fn run(db: &Db, all: bool, only: &[String]) -> Result<()> {
     let jobs = rows.iter().map(|r| {
         let name = r["name"].as_str().unwrap_or_default().to_owned();
         let url = r["url"].as_str().unwrap_or_default().to_owned();
-        let (wait, path, size, webgpu) = shots.get(&name);
+        let Visit {
+            wait,
+            path,
+            size,
+            webgpu,
+            ..
+        } = shots.get(&name);
         let (raw_dir, out_dir, root) = (raw_dir.clone(), out_dir.clone(), root.clone());
         async move {
             let res = tokio::task::spawn_blocking({
@@ -154,11 +179,16 @@ fn manual(root: &Path, name: &str) -> Option<PathBuf> {
         .find(|p| p.exists())
 }
 
-fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &Path) -> Result<()> {
+/// A headless Chromium with software WebGL (ANGLE/SwiftShader) and, unless `webgpu` is false,
+/// software WebGPU (SwiftShader Vulkan); its one tab has a viewport of exactly `size`.
+pub(crate) fn launch(
+    size: (u32, u32),
+    wait: Duration,
+    webgpu: bool,
+) -> Result<(Browser, Arc<Tab>)> {
     let mut args = vec![
         "--hide-scrollbars",
         "--mute-audio",
-        // Software rendering: WebGL through ANGLE/SwiftShader, WebGPU through SwiftShader Vulkan.
         "--enable-unsafe-swiftshader",
         "--use-angle=swiftshader",
         "--force-device-scale-factor=1",
@@ -182,6 +212,8 @@ fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &P
         .path(std::env::var_os("SHOWCASE_CHROMIUM").map(PathBuf::from))
         .window_size(Some(size))
         .enable_gpu(true)
+        // GitHub's Ubuntu runners forbid the user namespaces Chromium's sandbox needs.
+        .sandbox(std::env::var_os("CI").is_none())
         .args(args)
         .idle_browser_timeout(wait + Duration::from_secs(120))
         .build()?;
@@ -206,6 +238,11 @@ fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &P
         display_feature: None,
         device_posture: None,
     })?;
+    Ok((browser, tab))
+}
+
+fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &Path) -> Result<()> {
+    let (_browser, tab) = launch(size, wait, webgpu)?;
     tab.navigate_to(url)?.wait_until_navigated()?;
     std::thread::sleep(wait);
     let png = tab.capture_screenshot(CaptureScreenshotFormatOption::Png, None, None, true)?;
@@ -222,7 +259,7 @@ fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &P
 }
 
 fn convert(src: &Path, out: &Path) -> Result<()> {
-    let status = std::process::Command::new("magick")
+    let status = imagemagick()
         .arg(src)
         .args([
             "-resize",
@@ -235,7 +272,7 @@ fn convert(src: &Path, out: &Path) -> Result<()> {
         .args(["-strip", "-quality", "82"])
         .arg(out)
         .status()
-        .context("running ImageMagick (magick)")?;
+        .context("running ImageMagick")?;
     if !status.success() {
         bail!("magick failed on {}", src.display());
     }
@@ -243,8 +280,8 @@ fn convert(src: &Path, out: &Path) -> Result<()> {
 }
 
 /// A near-uniform image usually means the page had not rendered yet (or WebGL failed).
-fn looks_blank(img: &Path) -> bool {
-    std::process::Command::new("magick")
+pub(crate) fn looks_blank(img: &Path) -> bool {
+    imagemagick()
         .arg(img)
         .args([
             "-colorspace",
@@ -258,4 +295,13 @@ fn looks_blank(img: &Path) -> bool {
         .and_then(|o| String::from_utf8(o.stdout).ok())
         .and_then(|s| s.trim().parse::<f64>().ok())
         .is_some_and(|sd| sd < 0.02)
+}
+
+/// `magick` (ImageMagick 7), or `convert` where only ImageMagick 6 is installed (Ubuntu).
+fn imagemagick() -> std::process::Command {
+    let v7 = std::process::Command::new("magick")
+        .arg("-version")
+        .output()
+        .is_ok_and(|o| o.status.success());
+    std::process::Command::new(if v7 { "magick" } else { "convert" })
 }

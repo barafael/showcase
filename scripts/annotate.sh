@@ -7,6 +7,8 @@
 #
 # Briefs go to work/annotate/, the agent writes work/annotate/out/<name>.json, and
 # `curator annotate` validates them (lengths, tag vocabulary) and stores them in the database.
+# In GitHub Actions the CLI authenticates with the ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN
+# secret; without either, the step is skipped and the projects stay without words.
 # Env: SHOWCASE_MODEL (default sonnet), SHOWCASE_BATCH (projects per agent, default 8),
 #      SHOWCASE_JOBS (agents in parallel, default 4).
 set -euo pipefail
@@ -26,6 +28,10 @@ if [[ ${#NAMES[@]} -eq 0 ]]; then
   exit 0
 fi
 
+if [[ -n "${CI:-}" && -z "${ANTHROPIC_API_KEY:-}${CLAUDE_CODE_OAUTH_TOKEN:-}" ]]; then
+  echo "::warning::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret: ${#NAMES[@]} projects left without words (${NAMES[*]})."
+  exit 0
+fi
 command -v claude >/dev/null || { echo "claude (Claude Code CLI) is not on PATH" >&2; exit 1; }
 
 run_batch() {
