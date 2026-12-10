@@ -45,6 +45,8 @@ wait = 15
 wait = 25
 [project.btl]
 wait = 20
+# The deployed page dials a local game server (127.0.0.1:5888/5889); expected to fail for visitors.
+ignore_console = ["127.0.0.1:588", "LOCAL_NETWORK_ACCESS", "ERR_CONNECTION_REFUSED"]
 [project.omdurman]
 wait = 20
 [project.wesl-shadertoy]
