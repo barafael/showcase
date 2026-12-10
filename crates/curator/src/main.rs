@@ -157,6 +157,7 @@ async fn sync(db: &Db, given: Option<String>) -> Result<()> {
     let known: BTreeSet<String> =
         serde_json::from_value(q(db, "RETURN (SELECT VALUE name FROM project);").await?)?;
     let (mut new, mut hidden) = (vec![], vec![]);
+    let own = own_repo();
     for r in &repos {
         let listed = !ignored.contains(&r.name);
         if !listed {
@@ -190,10 +191,14 @@ async fn sync(db: &Db, given: Option<String>) -> Result<()> {
             "created_at = d{}",
             serde_json::to_string(&r.created_at)?
         ));
-        set.push(format!(
-            "pushed_at = d{}",
-            serde_json::to_string(&r.pushed_at)?
-        ));
+        // The showcase's own push time moves with every commit to this repo, data commits
+        // included; keep the first one so a sync alone never counts as a change.
+        let pushed = format!("d{}", serde_json::to_string(&r.pushed_at)?);
+        set.push(if r.name == own {
+            format!("pushed_at = pushed_at ?? {pushed}")
+        } else {
+            format!("pushed_at = {pushed}")
+        });
         q(
             db,
             &format!("UPSERT {} SET {};", rid("project", &r.name), set.join(", ")),
