@@ -47,7 +47,5 @@ wait = 25
 wait = 20
 [project.omdurman]
 wait = 20
-# Under SwiftShader WebGPU it hits a validation error (storage buffer aliasing); WebGL2 works.
 [project.wesl-shadertoy]
 wait = 20
-webgpu = false
