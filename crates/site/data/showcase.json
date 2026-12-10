@@ -1,6 +1,6 @@
 {
   "owner": "barafael",
-  "generated": "2026-12-10T10:50:39.128111286Z",
+  "generated": "2026-12-10T11:01:22.818417503Z",
   "tags": [
     {
       "id": "game",
@@ -803,7 +803,7 @@
       "language": "Rust",
       "stars": 0,
       "created_at": "2026-12-09T17:28:03Z",
-      "pushed_at": "2026-12-10T10:38:44Z",
+      "pushed_at": "2026-12-10T11:00:17Z",
       "tagline": "Every GitHub Pages project on one searchable page",
       "blurb": "Browse screenshots, taglines and blurbs of all published projects, search them and combine tag filters; views are linkable by URL. Built with Leptos, with the data kept in SurrealDB and exported to the site.",
       "tags": [
