@@ -36,7 +36,8 @@ Every step only does what is missing, so re-running is cheap:
 2. **`curator shoot`** opens each project without a thumbnail, or pushed to since its last one, in
    headless Chromium (driven over CDP, with software WebGL and WebGPU so Bevy/WASM apps render), waits
    (`shots.toml`), and writes an 800×500 WebP to `crates/site/public/thumbs/`. It also saves the
-   page's visible text for the agent. A hand-made image at `thumbs/manual/<name>.png` wins.
+   page's visible text for the agent. A hand-made image at `thumbs/manual/<name>.png` wins. An error page (say, GitHub's 404 for a site
+   that is not deployed yet) is never kept; the project waits for its next run.
    The showcase itself is not re-shot on every push (it would always be stale); it is refreshed
    every four weeks like everything else, and sync ignores its own push time so a commit here never
    counts as a change.

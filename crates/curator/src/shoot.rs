@@ -245,6 +245,10 @@ fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &P
     let (_browser, tab) = launch(size, wait, webgpu)?;
     tab.navigate_to(url)?.wait_until_navigated()?;
     std::thread::sleep(wait);
+    // Never keep an error page (a Pages site that is not deployed yet is GitHub's 404) as a thumbnail.
+    if let Some(code) = http_status(&tab).filter(|c| *c >= 400) {
+        bail!("HTTP {code} at {url}");
+    }
     let png = tab.capture_screenshot(CaptureScreenshotFormatOption::Png, None, None, true)?;
     std::fs::write(out, png)?;
     // The visible text, for the annotating agent (`curator context` links it from the brief).
@@ -256,6 +260,19 @@ fn screenshot(url: &str, size: (u32, u32), wait: Duration, webgpu: bool, out: &P
         .unwrap_or_default();
     std::fs::write(out.with_extension("txt"), text)?;
     Ok(())
+}
+
+/// The HTTP status of the page's main document, when the browser reports one.
+pub(crate) fn http_status(tab: &Tab) -> Option<u16> {
+    tab.evaluate(
+        "(performance.getEntriesByType('navigation')[0] || {}).responseStatus || 0",
+        false,
+    )
+    .ok()
+    .and_then(|r| r.value)
+    .and_then(|v| v.as_u64())
+    .filter(|s| *s > 0)
+    .map(|s| s as u16)
 }
 
 fn convert(src: &Path, out: &Path) -> Result<()> {

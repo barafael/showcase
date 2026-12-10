@@ -252,16 +252,7 @@ fn visit(name: &str, url: &str, v: &Visit) -> Result<Health> {
     tab.navigate_to(&full)?.wait_until_navigated()?;
     std::thread::sleep(v.wait);
 
-    let status = tab
-        .evaluate(
-            "(performance.getEntriesByType('navigation')[0] || {}).responseStatus || 0",
-            false,
-        )
-        .ok()
-        .and_then(|r| r.value)
-        .and_then(|v| v.as_u64())
-        .filter(|s| *s > 0)
-        .map(|s| s as u16);
+    let status = crate::shoot::http_status(&tab);
     let png = tab.capture_screenshot(CaptureScreenshotFormatOption::Png, None, None, true)?;
     let shot = root().join(format!("work/health/{name}.png"));
     std::fs::create_dir_all(shot.parent().unwrap())?;
