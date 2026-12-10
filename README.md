@@ -34,9 +34,12 @@ Every step only does what is missing, so re-running is cheap:
    anything in `ignore.txt`, and upserts the GitHub facts (description, language, dates, Pages URL).
    Ignored or vanished projects stay in the database as `listed = false`, words and all.
 2. **`curator shoot`** opens each project without a thumbnail, or pushed to since its last one, in
-   headless Chromium (driven over CDP, with software WebGL so Bevy/WASM apps render), waits
+   headless Chromium (driven over CDP, with software WebGL and WebGPU so Bevy/WASM apps render), waits
    (`shots.toml`), and writes an 800×500 WebP to `crates/site/public/thumbs/`. It also saves the
    page's visible text for the agent. A hand-made image at `thumbs/manual/<name>.png` wins.
+   The showcase itself is not re-shot on every push (it would always be stale); it is refreshed
+   every four weeks like everything else, and sync ignores its own push time so a commit here never
+   counts as a change.
 3. **`scripts/annotate.sh`** writes a brief per unannotated project (`curator context`: metadata,
    README, screenshot, page text) and runs `claude -p` over them in batches. The agent writes
    `{name, tagline, blurb, tags}` JSON; **`curator annotate`** checks lengths and the tag
@@ -62,12 +65,16 @@ curator export
 - **update** runs the pipeline above in Actions and proposes any change as a pull request
   (branch `auto/weekly-update`), so new projects arrive as a PR to read and merge. The agent step
   needs a repository secret, `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`) or
-  `ANTHROPIC_API_KEY`; without one, new projects come without words.
+  `ANTHROPIC_API_KEY`; without one, new projects come without words. It also needs, once,
+  Settings → Actions → General → *Allow GitHub Actions to create and approve pull requests*;
+  without it the branch is pushed but no PR opens. A week with no changes opens no PR.
 - **health** runs `curator check --issues`: every listed site is opened in Chromium and checked
-  for an HTTP error, uncaught exceptions, `console.error`, failed loads and a blank page. Each
+  for an HTTP error, uncaught exceptions, `console.error`, failed loads and a blank page; a failing
+  site is tried twice before it counts. Each
   broken site gets one issue here, labelled `site-health`; it is updated when the errors change
   and closed when the site works again. Harmless known messages go in `ignore_console` in
   `shots.toml`. Locally, `curator check` writes the same report to `work/health.md`.
+
 `curator status` shows what each project still lacks; `curator sql "SELECT VALUE name FROM project WHERE tag:game INSIDE tags"` queries the database directly.
 
 Env knobs: `SHOWCASE_MODEL` (default `sonnet`), `SHOWCASE_BATCH`, `SHOWCASE_JOBS`,
