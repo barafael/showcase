@@ -1,6 +1,6 @@
 {
   "owner": "barafael",
-  "generated": "2026-12-14T07:51:02.847275408Z",
+  "generated": "2026-12-14T22:33:35.107373419Z",
   "tags": [
     {
       "id": "game",
@@ -676,6 +676,20 @@
       "thumb": "thumbs/wesl-shadertoy.webp"
     },
     {
+      "name": "mic",
+      "url": "https://barafael.github.io/mic/",
+      "repo_url": "https://github.com/barafael/mic",
+      "description": "Video calls on Media over QUIC: end-to-end encrypted, through a MoQ relay",
+      "language": "Rust",
+      "stars": 0,
+      "created_at": "2026-10-28T19:37:59Z",
+      "pushed_at": "2026-12-14T14:40:57Z",
+      "tagline": null,
+      "blurb": null,
+      "tags": [],
+      "thumb": null
+    },
+    {
       "name": "niri-dash",
       "url": "https://barafael.github.io/niri-dash/",
       "repo_url": "https://github.com/barafael/niri-dash",
@@ -779,21 +793,18 @@
       "thumb": "thumbs/contaminate.webp"
     },
     {
-      "name": "ronzheimer-gaestekarte",
-      "url": "https://barafael.github.io/ronzheimer-gaestekarte/",
-      "repo_url": "https://github.com/barafael/ronzheimer-gaestekarte",
+      "name": "podcast-bias-analysis",
+      "url": "https://barafael.github.io/podcast-bias-analysis/",
+      "repo_url": "https://github.com/barafael/podcast-bias-analysis",
       "description": "Die Gäste des Ronzheimer-Podcasts als 3D-Punktwolke und SurrealQL-Notizbuch — Leptos + SurrealDB/WASM, statisch im Browser.",
       "language": "SurrealQL",
       "stars": 0,
       "created_at": "2026-12-07T04:42:58Z",
       "pushed_at": "2026-12-14T07:49:15Z",
-      "tagline": "Podcast guests plotted on three political axes, with a SurrealQL notebook",
-      "blurb": "Explore guests of the RONZHEIMER. and {ungeskriptet} podcasts as 2D projections or a 3D point cloud, and open a dossier with sources for each. Built with Leptos, with SurrealDB running as WebAssembly in a web worker. The page is in German.",
-      "tags": [
-        "visualization",
-        "data"
-      ],
-      "thumb": "thumbs/ronzheimer-gaestekarte.webp"
+      "tagline": null,
+      "blurb": null,
+      "tags": [],
+      "thumb": "thumbs/podcast-bias-analysis.webp"
     },
     {
       "name": "showcase",
