@@ -276,7 +276,11 @@ fn own_repo() -> String {
 async fn status(db: &Db) -> Result<()> {
     let rows = q(
         db,
-        "RETURN (SELECT name, listed, tagline, tags, thumb, shot_at, pushed_at, time::format(created_at, '%Y-%m-%d') AS created
+        "RETURN (SELECT name, listed, tagline, tags, thumb,
+                        (shot_at IS NONE
+                         OR (shot_at < pushed_at AND name != meta:showcase.repo)
+                         OR shot_at < time::now() - 4w) AS stale,
+                        time::format(created_at, '%Y-%m-%d') AS created
            FROM project ORDER BY created_at ASC);",
     )
     .await?;
@@ -287,7 +291,7 @@ async fn status(db: &Db) -> Result<()> {
         let is_listed = r["listed"].as_bool().unwrap_or(false);
         let words = r["tagline"].is_string();
         let shot = r["thumb"].as_str().is_some_and(|t| thumbs.join(t).exists());
-        let stale = shot && r["shot_at"].as_str() < r["pushed_at"].as_str();
+        let stale = shot && r["stale"].as_bool().unwrap_or(false);
         if is_listed {
             listed += 1;
             need_words += usize::from(!words);

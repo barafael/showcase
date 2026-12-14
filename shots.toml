@@ -51,3 +51,7 @@ ignore_console = ["127.0.0.1:588", "LOCAL_NETWORK_ACCESS", "ERR_CONNECTION_REFUS
 wait = 20
 [project.wesl-shadertoy]
 wait = 20
+[project.bavovniatko]
+wait = 35
+[project.sleepy]
+wait = 20
